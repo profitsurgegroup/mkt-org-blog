@@ -1,0 +1,9 @@
+---
+// Table of contents built from the post's H2 headings.
+const { headings } = Astro.props;
+const items = [{ slug: 'key-takeaways', text: 'Key Takeaways' }, ...headings.filter((h) => h.depth === 2), { slug: 'faqs', text: 'FAQs' }];
+---
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc__title">Table of Contents</div>
+  <ol>{items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+</nav>

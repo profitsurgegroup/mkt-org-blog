@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+const { post, featured = false } = Astro.props;
+const d = post.data;
+const date = (d.updatedDate ?? d.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const href = `/blog/${post.id}/`;
+---
+{featured ? (
+  <a href={href} class="featured">
+    <Image src={d.heroImage} alt={d.heroImageAlt} class="featured__img" width={1200} height={630} />
+    <div class="featured__body">
+      <span class="badge">Featured</span>
+      <span class="label">{d.category}</span>
+      <h2>{d.title}</h2>
+      <p>{d.subtitle ?? d.description}</p>
+      <div class="byline"><span class="avatar"></span><div><strong>{d.author}</strong><small>{date} · {d.readingTime}</small></div></div>
+      <span class="read-more">Read the article →</span>
+    </div>
+  </a>
+) : (
+  <a href={href} class="card">
+    <Image src={d.heroImage} alt={d.heroImageAlt} class="card__img" width={800} height={420} />
+    <div class="card__body">
+      <span class="label">{d.category}</span>
+      <h3>{d.title}</h3>
+      <p>{d.subtitle ?? d.description}</p>
+      <div class="card__meta">{d.author} · {date} · {d.readingTime}</div>
+    </div>
+  </a>
+)}

@@ -8,6 +8,10 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
 	site: 'https://example.com',
 	integrations: [mdx(), sitemap()],
+	// The site's home page is the blog index.
+	redirects: {
+		'/': '/blog',
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

@@ -1,0 +1,10 @@
+---
+const { cta } = Astro.props;
+---
+<section class="post-cta">
+  <div>
+    <div class="post-cta__title">{cta.title}</div>
+    <p>{cta.text}</p>
+  </div>
+  <a href={cta.href} class="btn">{cta.label}</a>
+</section>

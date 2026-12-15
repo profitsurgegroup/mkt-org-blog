@@ -1,84 +1,60 @@
 ---
+// Approved post layout ("A2 · Article"): dark header band like profitsurgegroup.com,
+// single reading column + sticky table of contents on the right.
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
+import BaseHead from '../components/BaseHead.astro'; // from the Astro blog template
+import SiteHeader from '../components/psg/SiteHeader.astro';
+import SiteFooter from '../components/psg/SiteFooter.astro';
+import KeyTakeaways from '../components/psg/KeyTakeaways.astro';
+import Faq from '../components/psg/Faq.astro';
+import PostCta from '../components/psg/PostCta.astro';
+import AuthorBox from '../components/psg/AuthorBox.astro';
+import Toc from '../components/psg/Toc.astro';
+import '../styles/psg-blog.css';
 
-type Props = CollectionEntry<'blog'>['data'];
-
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { data, headings } = Astro.props;
+const fmt = (d) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 ---
-
 <html lang="en">
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
-	</head>
+  <head>
+    <BaseHead title={data.title} description={data.description} image={data.heroImage} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header post-header">
+      <SiteHeader />
+      <div class="post-header__inner">
+        <div class="breadcrumb"><a href="/blog">Blog</a> / <span>{data.category}</span></div>
+        <h1>{data.title}</h1>
+        {data.subtitle && <p class="subtitle">{data.subtitle}</p>}
+        <div class="byline">
+          <span class="avatar"></span>
+          <div><strong>By {data.author}</strong><small>Founder &amp; CEO, Profit Surge Group · Updated {fmt(data.updatedDate ?? data.pubDate)} · {data.readingTime}</small></div>
+        </div>
+      </div>
+    </header>
 
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
+    <div class="post-layout">
+      <article class="prose">
+        <figure><Image src={data.heroImage} alt={data.heroImageAlt} width={1200} height={630} loading="eager" /></figure>
+        <KeyTakeaways items={data.keyTakeaways} />
+        <slot />
+        <Faq items={data.faq} />
+        <PostCta cta={data.cta} />
+        <AuthorBox />
+      </article>
+
+      <aside class="post-aside">
+        <Toc headings={headings} />
+        <div class="side-cta">
+          <div class="side-cta__title">{data.cta.title}</div>
+          <p>{data.cta.text}</p>
+          <a href={data.cta.href} class="btn">{data.cta.label.replace(' →', '')}</a>
+        </div>
+      </aside>
+    </div>
+
+    <SiteFooter />
+  </body>
 </html>
