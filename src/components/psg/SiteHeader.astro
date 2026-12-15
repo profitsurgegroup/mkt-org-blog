@@ -1,12 +1,12 @@
 ---
 // Nav bar used on blog index and posts. Matches profitsurgegroup.com.
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/psg-logo-white.png';
 const { active = 'Blog' } = Astro.props;
 ---
 <nav class="nav" aria-label="Main">
   <a href="https://profitsurgegroup.com/" class="nav__logo">
-    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#0DB556" stroke-width="2.5"></circle><path d="M17 5 L9 17 H15 L13 25 L21 13 H15 Z" fill="#0DB556"></path></svg>
-    <!-- Replace the SVG + text with the real logo file if available -->
-    <span>Profit<span>Surge</span></span>
+    <Image src={logo} alt="Profit Surge" height={34} style="height:34px;width:auto" loading="eager" />
   </a>
   <div class="nav__links">
     <a href="https://profitsurgegroup.com/">Home</a>

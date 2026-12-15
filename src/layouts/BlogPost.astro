@@ -1,4 +1,5 @@
 ---
+import Avatar from '../components/psg/Avatar.astro';
 // Approved post layout ("A2 · Article"): dark header band like profitsurgegroup.com,
 // single reading column + sticky table of contents on the right.
 import { Image } from 'astro:assets';
@@ -29,7 +30,7 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric
         <h1>{data.title}</h1>
         {data.subtitle && <p class="subtitle">{data.subtitle}</p>}
         <div class="byline">
-          <span class="avatar"></span>
+          <Avatar author={data.author} />
           <div><strong>By {data.author}</strong><small>Founder &amp; CEO, Profit Surge Group · Updated {fmt(data.updatedDate ?? data.pubDate)} · {data.readingTime}</small></div>
         </div>
       </div>

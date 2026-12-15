@@ -1,0 +1,15 @@
+---
+// Author photo for bylines, post cards and the author box.
+// Sizes and the round crop come from .avatar in psg-blog.css.
+import { Image } from 'astro:assets';
+import charles from '../../assets/authors/charles-leikauf.jpg';
+
+const { author = 'Charles Leikauf' } = Astro.props;
+const photos: Record<string, ImageMetadata> = { 'Charles Leikauf': charles };
+const photo = photos[author];
+---
+{photo ? (
+  <Image src={photo} alt={author} width={160} height={160} class="avatar" style="border-radius:50%;margin:0" />
+) : (
+  <span class="avatar"></span>
+)}

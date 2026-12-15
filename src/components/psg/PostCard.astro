@@ -1,4 +1,5 @@
 ---
+import Avatar from './Avatar.astro';
 import { Image } from 'astro:assets';
 const { post, featured = false } = Astro.props;
 const d = post.data;
@@ -13,7 +14,7 @@ const href = `/blog/${post.id}/`;
       <span class="label">{d.category}</span>
       <h2>{d.title}</h2>
       <p>{d.subtitle ?? d.description}</p>
-      <div class="byline"><span class="avatar"></span><div><strong>{d.author}</strong><small>{date} · {d.readingTime}</small></div></div>
+      <div class="byline"><Avatar author={d.author} /><div><strong>{d.author}</strong><small>{date} · {d.readingTime}</small></div></div>
       <span class="read-more">Read the article →</span>
     </div>
   </a>
