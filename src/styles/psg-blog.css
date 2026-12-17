@@ -207,6 +207,9 @@ img { max-width: 100%; display: block; }
 
 /* Sticky sidebar: TOC + CTA stay put while the article scrolls */
 .post-aside { flex: 1 1 340px; max-width: 400px; display: flex; flex-direction: column; gap: 16px; margin-top: 56px; position: sticky; top: 20px; align-self: flex-start; max-height: calc(100vh - 40px); overflow-y: auto; }
+/* Short screens: the CTA card always shows in full (button included); the TOC shrinks and scrolls instead. */
+.post-aside .cta-card { flex-shrink: 0; }
+.post-aside .toc { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
 .toc { background: var(--psg-surface-2); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 20px 24px 22px; }
 .toc__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--psg-green); margin-bottom: 14px; }
 .toc__title { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: #fff; }
