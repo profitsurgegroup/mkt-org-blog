@@ -17,7 +17,7 @@ import '../styles/psg-blog.css';
 const { data, headings } = Astro.props;
 const url = Astro.url.href;
 // keep "4-Step" etc. together when the title wraps
-const noBreak = (t) => t.replace(/(\d)-(\w)/g, '$1\u2011$2');
+const noBreak = (t) => t.replace(/(\d)-(\w)/g, '$1\u2011$2').replace(/(\d)–(\$?\d)/g, '$1\u2060–\u2060$2'); // and "$3,000–$5,000"
 const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 ---
 <html lang="en">

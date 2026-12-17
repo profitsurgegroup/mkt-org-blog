@@ -4,7 +4,7 @@ const { post, featured = false } = Astro.props;
 const d = post.data;
 const date = (d.updatedDate ?? d.pubDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const href = `/blog/${post.id}/`;
-const title = d.title.replace(/(\d)-(\w)/g, '$1\u2011$2');
+const title = d.title.replace(/(\d)-(\w)/g, '$1\u2011$2').replace(/(\d)–(\$?\d)/g, '$1\u2060–\u2060$2'); // and "$3,000–$5,000"
 ---
 {featured ? (
   <a href={href} class="featured">
