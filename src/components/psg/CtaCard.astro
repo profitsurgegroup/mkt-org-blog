@@ -1,0 +1,12 @@
+---
+// "Ready to become an AI CFO?" card — sidebar on desktop, after the FAQ on mobile.
+// TODO: set the program link (SHOW ME HOW).
+const { href = 'https://profitsurgegroup.com/' } = Astro.props;
+const items = ['Turn your accounting skills into CFO services', 'Get live coaching from Charles and the team', 'Sell monthly advice, not hourly tasks', 'Join a program that’s helped 1,500+ financial professionals'];
+---
+<div class="cta-card">
+  <div class="cta-card__ribbon" aria-hidden="true">PROFIT SURGE</div>
+  <span class="cta-card__title">Ready to become an AI&nbsp;CFO?</span>
+  <ul>{items.map((t) => <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dff5e8"></circle><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#1a7342" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{t}</li>)}</ul>
+  <a href={href} class="cta-card__btn">SHOW ME HOW</a>
+</div>

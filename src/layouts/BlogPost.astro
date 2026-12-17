@@ -1,84 +1,70 @@
 ---
+// Approved article layout (v3): Neil Patel spacing, dark site colors,
+// sticky right column (TOC + CTA card) on desktop, bottom bar on phones.
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
+import BaseHead from '../components/BaseHead.astro'; // from the Astro blog template
+import SiteHeader from '../components/psg/SiteHeader.astro';
+import SiteFooter from '../components/psg/SiteFooter.astro';
+import KeyTakeaways from '../components/psg/KeyTakeaways.astro';
+import Faq from '../components/psg/Faq.astro';
+import AuthorBox from '../components/psg/AuthorBox.astro';
+import Toc from '../components/psg/Toc.astro';
+import CtaCard from '../components/psg/CtaCard.astro';
+import MobileBar from '../components/psg/MobileBar.astro';
+import avatar from '../assets/authors/charles-leikauf-square.jpg';
+import '../styles/psg-blog.css';
 
-type Props = CollectionEntry<'blog'>['data'];
-
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { data, headings } = Astro.props;
+const url = Astro.url.href;
+// keep "4-Step" etc. together when the title wraps
+const noBreak = (t) => t.replace(/(\d)-(\w)/g, '$1\u2011$2');
+const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 ---
-
 <html lang="en">
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
-	</head>
+  <head>
+    <BaseHead title={data.title} description={data.description} image={data.heroImage} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header post-header-band"><SiteHeader /></header>
 
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
+    <div class="post-layout">
+      <article class="post-main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0DB556" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"></path></svg></a>
+          <span>/</span><a href="/blog">Blog</a><span>/</span><span>{data.category}</span><span>/</span>
+          <span class="breadcrumb__current">{data.title}</span>
+        </nav>
+        <h1 class="post-title">{noBreak(data.title)}</h1>
+        {data.subtitle && <p class="post-subtitle">{data.subtitle}</p>}
+        <div class="post-meta">
+          <div class="post-author">
+            <Image src={avatar} alt={data.author} width={128} height={128} />
+            <div><strong>{data.author}</strong><span>{data.authorRole}</span></div>
+          </div>
+          <div class="post-dates">
+            <span>{fmt(data.updatedDate ?? data.pubDate)} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>
+            <span>{data.readingTime} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+          </div>
+        </div>
+        <Image src={data.heroImage} alt={data.heroImageAlt} class="post-cover" width={1400} height={735} loading="eager" />
+        <KeyTakeaways items={data.keyTakeaways} />
+        <div class="prose">
+          <slot />
+          <Faq items={data.faq} />
+        </div>
+        <div class="mobile-only"><CtaCard href={data.ctaHref} /></div>
+        <AuthorBox />
+      </article>
+
+      <aside class="post-aside">
+        <Toc headings={headings} url={url} />
+        <CtaCard href={data.ctaHref} />
+      </aside>
+    </div>
+
+    <SiteFooter />
+    <MobileBar headings={headings} url={url} />
+  </body>
 </html>

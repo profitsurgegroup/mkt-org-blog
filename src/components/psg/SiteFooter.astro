@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/psg-logo-white.png';
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand"><Image src={logo} alt="Profit Surge" height={28} style="height:28px;width:auto" /></span>
+    <div class="site-footer__links">
+      <a href="https://profitsurgegroup.com/">Home</a>
+      <a href="https://profitsurgegroup.com/casestudies">Case Studies</a>
+      <a href="/blog">Blog</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+    <p class="disclaimer">Earnings &amp; income disclaimer: results vary and are not guaranteed. © {new Date().getFullYear()} Profit Surge Group.</p>
+  </div>
+</footer>
