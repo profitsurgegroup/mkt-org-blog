@@ -1,0 +1,21 @@
+---
+// Phone-only bottom bar: opens the table of contents / jumps to the newsletter signup.
+import Toc from './Toc.astro';
+const { headings, url } = Astro.props;
+---
+<div class="toc-sheet" id="toc-sheet" role="dialog" aria-label="Table of contents"><Toc headings={headings} url={url} /></div>
+<div class="mobile-bar">
+  <button type="button" class="mobile-bar__toc" id="toc-toggle" aria-controls="toc-sheet" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Table of contents</button>
+  <a href="/blog#newsletter" class="mobile-bar__nl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0DB556" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Get the newsletter</a>
+</div>
+<script>
+  const btn = document.getElementById('toc-toggle');
+  const sheet = document.getElementById('toc-sheet');
+  btn?.addEventListener('click', () => {
+    const open = sheet?.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(!!open));
+  });
+  sheet?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) { sheet.classList.remove('is-open'); btn?.setAttribute('aria-expanded', 'false'); }
+  });
+</script>

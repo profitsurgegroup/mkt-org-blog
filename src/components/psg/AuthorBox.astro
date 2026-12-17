@@ -1,0 +1,18 @@
+---
+// Approved author bio (Neil Patel style). Photo is vertically centered on desktop.
+import { Image } from 'astro:assets';
+import photo from '../../assets/authors/charles-leikauf-bio.jpg';
+---
+<section class="author-box" aria-label="About the author">
+  <Image src={photo} alt="Charles Leikauf" class="author-box__photo" width={440} height={440} />
+  <div class="author-box__text">
+    <span class="author-box__label">About the author:</span>
+    <span class="author-box__name">Charles Leikauf</span>
+    <span class="author-box__role">Founder &amp; CEO, Profit Surge Group</span>
+    <p class="author-box__bio">Charles Leikauf is the Founder and CEO of Profit Surge Group and a Fractional CFO since 2017. Recognized by Litquidity’s “30 Under 30 in Finance,” he helped restructure a $2B business unit at Siemens before building a seven-figure CFO firm. Today, he helps accountants leverage AI, deliver premium CFO services, and scale their firms.</p>
+    <div class="author-box__follow">Follow the expert:
+      <a href="https://www.linkedin.com/in/cleikauf" target="_blank" rel="noopener" aria-label="Charles Leikauf on LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#a1a1aa" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"></path></svg></a>
+    </div>
+  </div>
+</section>
+<p class="post-disclaimer">This article is for educational purposes and isn't financial, tax or legal advice. Results vary by business.</p>
