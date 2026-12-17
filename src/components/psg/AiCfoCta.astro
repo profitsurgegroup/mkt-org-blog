@@ -1,0 +1,27 @@
+---
+// Standard end-of-post CTA shown on EVERY blog post (approved box: "Ready to become an AI CFO?").
+// Copy and link are set here once; posts don't repeat them in frontmatter.
+// Colors follow the site's dark theme and brand green (psg-blog.css).
+const benefits = [
+  'Turn your accounting skills into CFO services',
+  'Get live coaching from Charles and the team',
+  'Sell monthly advice, not hourly tasks',
+  "Join a program that's helped 1,500+ financial professionals",
+];
+const href = 'https://profitsurgegroup.com';
+---
+<aside class="ai-cfo-cta" aria-labelledby="ai-cfo-cta-title">
+  <div class="ai-cfo-cta__ribbon" aria-hidden="true">PROFIT SURGE</div>
+  <h2 id="ai-cfo-cta-title" class="ai-cfo-cta__title">Ready to become an <span class="green">AI CFO</span>?</h2>
+  <ul class="ai-cfo-cta__list">
+    {benefits.map((b) => (
+      <li>
+        <span class="ai-cfo-cta__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+        {b}
+      </li>
+    ))}
+  </ul>
+  <a class="btn ai-cfo-cta__btn" href={href}>SHOW ME HOW</a>
+</aside>

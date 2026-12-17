@@ -8,7 +8,7 @@ import SiteHeader from '../components/psg/SiteHeader.astro';
 import SiteFooter from '../components/psg/SiteFooter.astro';
 import KeyTakeaways from '../components/psg/KeyTakeaways.astro';
 import Faq from '../components/psg/Faq.astro';
-import PostCta from '../components/psg/PostCta.astro';
+import AiCfoCta from '../components/psg/AiCfoCta.astro';
 import AuthorBox from '../components/psg/AuthorBox.astro';
 import Toc from '../components/psg/Toc.astro';
 import '../styles/psg-blog.css';
@@ -42,7 +42,7 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric
         <KeyTakeaways items={data.keyTakeaways} />
         <slot />
         <Faq items={data.faq} />
-        <PostCta cta={data.cta} />
+        <AiCfoCta />
         <AuthorBox />
       </article>
 

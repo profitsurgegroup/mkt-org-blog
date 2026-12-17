@@ -180,3 +180,14 @@ img { max-width: 100%; display: block; }
 .side-cta { background: var(--psg-surface); border: 1px solid var(--psg-border-green); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .side-cta__title { font-family: var(--font-head); font-weight: 800; font-size: 21px; line-height: 1.25; }
 .side-cta p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--psg-text-body); }
+
+/* End-of-post CTA on every post ("Ready to become an AI CFO?"), AiCfoCta.astro */
+.ai-cfo-cta { position: relative; overflow: hidden; margin-top: 40px; background: radial-gradient(ellipse 80% 140% at 100% 0%, #0f6b3a 0%, var(--psg-surface) 70%); border: 1px solid var(--psg-border-green); border-radius: 18px; padding: 34px 34px 30px; }
+.ai-cfo-cta__ribbon { position: absolute; top: 26px; right: -48px; width: 190px; transform: rotate(45deg); background: var(--psg-green); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 11px; letter-spacing: .12em; text-align: center; padding: 6px 0; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.prose .ai-cfo-cta__title, .ai-cfo-cta__title { margin: 0 0 20px; padding-right: 72px; font-family: var(--font-head); font-weight: 800; font-size: 28px; line-height: 1.2; color: #fff; }
+.prose .ai-cfo-cta__list, .ai-cfo-cta__list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 28px; }
+.prose .ai-cfo-cta__list li, .ai-cfo-cta__list li { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 0; font-size: 17px; line-height: 1.5; color: var(--psg-text-body); }
+.prose .ai-cfo-cta__list li::before { content: none; display: none; }
+.ai-cfo-cta__check { flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: rgba(13,181,86,.16); border: 1px solid rgba(13,181,86,.45); color: var(--psg-green-bright); display: flex; align-items: center; justify-content: center; }
+.prose a.ai-cfo-cta__btn, .ai-cfo-cta__btn { display: block; width: 100%; color: #fff; text-decoration: none; letter-spacing: .06em; }
+@media (max-width: 600px) { .ai-cfo-cta { padding: 28px 22px 24px; } .prose .ai-cfo-cta__title, .ai-cfo-cta__title { font-size: 23px; } }
