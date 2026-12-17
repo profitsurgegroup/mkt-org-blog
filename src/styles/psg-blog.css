@@ -78,6 +78,10 @@ img { max-width: 100%; display: block; }
 .nl-hero h1 { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; }
 .nl-hero p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--psg-text-body); }
 .nl-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; width: 100%; }
+/* First name + email side by side, SUBSCRIBE centered on its own row (same on desktop and phones). */
+.nl-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.nl-form .input-pill { width: 100%; box-sizing: border-box; }
+.nl-form .btn-link { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
 .tcard { background: var(--psg-surface); border: 1px solid var(--psg-border-green); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 .tcard p { margin: 0; font-size: 16px; line-height: 1.55; color: #e4e4e7; text-align: left; }
 .tcard__who { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.4; }
