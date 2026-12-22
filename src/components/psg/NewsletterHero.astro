@@ -1,0 +1,51 @@
+---
+// Blog index hero: newsletter signup with 4 client testimonials (approved copy).
+// TODO: point the form at the GHL newsletter form (action / hidden fields).
+import { Image } from 'astro:assets';
+import rick from '../../assets/testimonials/rick.png';
+import kristy from '../../assets/testimonials/kristy.png';
+import carine from '../../assets/testimonials/carine.png';
+import ashlee from '../../assets/testimonials/ashlee.png';
+const { formAction = '#' } = Astro.props;
+const quote = '<svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.6 3.6C9.9 5 7.6 8 7.4 12H14v14H0zm19 0V15c0-8.3 4.6-13.4 13-15l1.6 3.6C28.9 5 26.6 8 26.4 12H33v14H19z" fill="#0DB556"></path></svg>';
+const T = {
+  rick: { img: rick, name: 'Rick Sanchez', role: 'Fractional CFO', q: 'Profit Surge did all I needed from building ads to getting more leads and sales calls, all on autopilot.' },
+  kristy: { img: kristy, name: 'Kristy', role: 'ERP & Advisory-Focused Fractional CFO', q: 'With hands-on support from Profit Surge Group & Charles Leikauf, I finally built an offer I believed in.' },
+  carine: { img: carine, name: 'Carine', role: 'Fractional CFO · Financial Services', q: 'It wasn’t until they took a look into our system and really doctored it up, that we were able to go to the next level.' },
+  ashlee: { img: ashlee, name: 'Ashlee', role: 'Bookkeeping & Fractional CFO · Construction', q: 'I went from under $10K/month to a $30K month in less than 90 days.' },
+};
+const left = [T.rick, T.carine];
+const right = [T.kristy, T.ashlee];
+---
+<div class="nl-hero" id="newsletter">
+  <div class="nl-hero__side">
+    {left.map((t) => (
+      <figure class="tcard" style="margin:0">
+        <Fragment set:html={quote} />
+        <p>{t.q}</p>
+        <figcaption class="tcard__who"><Image src={t.img} alt={t.name} width={112} height={112} /><div><strong>{t.name}</strong><span>{t.role}</span></div></figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="nl-hero__main">
+    <span class="eyebrow-pill">The Profit Surge Newsletter</span>
+    <h1><span class="green">Unlock </span>new growth opportunities with the <span class="green">5-Minute</span> Fractional CFO Newsletter.</h1>
+    <p>I share one powerful insight you can immediately implement to grow your Fractional CFO firm (and it takes less than 5 minutes to read!)</p>
+    <form class="nl-form" action={formAction} method="post">
+      <label for="nl-name" class="sr-only">First name</label>
+      <input id="nl-name" name="first_name" type="text" placeholder="First name" class="input-pill" required />
+      <label for="nl-email" class="sr-only">Email</label>
+      <input id="nl-email" name="email" type="email" placeholder="Your best email" class="input-pill" required />
+      <button type="submit" class="btn-link">SUBSCRIBE <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0DB556" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></button>
+    </form>
+  </div>
+  <div class="nl-hero__side">
+    {right.map((t) => (
+      <figure class="tcard" style="margin:0">
+        <Fragment set:html={quote} />
+        <p>{t.q}</p>
+        <figcaption class="tcard__who"><Image src={t.img} alt={t.name} width={112} height={112} /><div><strong>{t.name}</strong><span>{t.role}</span></div></figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
