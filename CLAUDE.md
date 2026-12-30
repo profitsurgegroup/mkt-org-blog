@@ -88,11 +88,11 @@ All templates are in `blog-kit/` (rules: `blog-kit/DESIGN-HANDOFF-v2.md`, sectio
 - There is no logo file with "Group" on it, so the header and footer use the PSG icon plus typed text (`Logo.astro`). `psg-logo-white.png` says "ProfitSurge": don't use it.
 - Approved by Alejandra on 2026-12-30: "Profit Surge Group" in Rick's quote, the testimonials subheadline with 955, Ashlee's "$30K month in less than 90 days" quote, and "seven-figure CFO firm" in Charles's bio. This covers those exact lines only; new income claims still need approval.
 - The author box follows the Neil Patel layout: photo top-left, then "About the author:", name, title, bio. It is compact (132px photo, 14px bio); on phones the bio runs full width under the photo.
+- Newsletter signup: the form posts to `api/subscribe.js`, which sends `full_name`, `first_name`, `last_name`, `email`, `source` (`blog`) and `tag` (`blog-subscriber`) to a new GHL Inbound Webhook. Its URL is only in Vercel as `GHL_WEBHOOK_URL` (never in the repo or in chat). No phone field. The GHL workflow is "Mkt-organic-blogposts | Newsletter"; Alejandra's test signup from the preview finished it on 2026-12-30.
 
 ## Still to fill in (from the team; don't guess)
 
 - Privacy Policy and Terms links (`SiteFooter.astro`).
-- GHL newsletter workflow: the form posts to `api/subscribe.js`, which sends `full_name`, `first_name`, `last_name`, `email`, `source` (`blog`) and `tag` (`blog-subscriber`) to a new GHL Inbound Webhook. Its URL is only in Vercel as `GHL_WEBHOOK_URL` (never in the repo or in chat). No phone field. Still needed: map the fields, add the tag and publish the workflow in GHL, then confirm a real test contact arrives.
 - Moving `blog.profitsurgegroup.com` to this Vercel project (Alejandra thinks Charles set up the older blog there; ask him for access). `vercel.json` already redirects the old pricing post.
 - Category filters and search were removed from `/blog` until they work.
 
