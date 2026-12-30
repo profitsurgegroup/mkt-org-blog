@@ -53,4 +53,4 @@ Render at 1200×630 to `src/assets/blog/<slug>/cover.png`. Open it: no title lin
 - PR description: what's in it, the checks you did, and "Still to fill in" (anything not given by the team).
 - Wait for the Vercel preview ("Deployment has completed"), then post in `#mkt-organic-blogposts` (`C0CLFUY8XJ9`):
   `[MKT-ORG-01] New post ready for review`, tagging the channel members, followed by the title, the target keyword, the preview link for `/blog/<slug>/`, the PR link, and the placeholders that block merging. If the topic came from a Slack message, post it as a reply in that thread. End with: `To publish, Bryana or Grace replies "Approved to publish".`
-- Update "Current status" in CLAUDE.md in the same branch.
+- Add the Slack thread link to the PR description, so later checks can find the thread. Don't change CLAUDE.md in a post's PR: a PR that touches anything besides post files can't be published by the agent.

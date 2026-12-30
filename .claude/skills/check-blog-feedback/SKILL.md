@@ -5,7 +5,7 @@ description: Read new review feedback on the PSG blog in Slack (#mkt-organic-blo
 # Check blog feedback (MKT-ORG-01)
 
 ## 1. Find the feedback
-- Find the review thread in `#mkt-organic-blogposts` (channel ID `C0CLFUY8XJ9`): the thread ts is under "Current status" in CLAUDE.md. Also check the newest top-level messages in the channel.
+- Find the review thread in `#mkt-organic-blogposts` (channel ID `C0CLFUY8XJ9`): each post's PR description links its thread, and the launch thread's ts is under "Current status" in CLAUDE.md. Also check the newest top-level messages in the channel.
 - Messages you sent start with `[MKT-ORG-01]` or show "Sent using Claude". They go out from Grace's account, so check the text, not the name, to tell your messages from Grace's.
 - Check every open `agent:mkt-org-blog` PR's thread, not just one.
 - Read every reply posted after your last message in that thread. Open attached screenshots with the Slack file reader: they usually show exactly what's wanted (often a reference from another site).
@@ -25,7 +25,7 @@ description: Read new review feedback on the PSG blog in Slack (#mkt-organic-blo
 - One commit per piece of feedback, with a message that names who asked and what changed.
 - Push, wait for the Vercel preview ("Deployment has completed"), then reply in the same Slack thread:
   `[MKT-ORG-01] **Done:** <what changed, in one or two plain sentences>. Same preview links as above.`
-- If feedback changes a rule for future posts, add it to "Things learned" in CLAUDE.md.
+- If feedback changes a rule for future posts, add it to "Things learned" in CLAUDE.md, in a separate PR for a person to merge (never in the post's PR, or the agent can't publish it).
 
 ## 4. Approval
 If Bryana or Grace wrote "Approved to publish" in the thread, go through the "Approval" list in CLAUDE.md. Only if every point is true: merge the PR, wait for the live deployment, open the live page, and reply `[MKT-ORG-01] **Published:** <live link>`. If a point fails, don't merge; reply with what is missing.
