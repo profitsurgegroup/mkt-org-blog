@@ -1,14 +1,13 @@
 ---
 // Site nav. Matches profitsurgegroup.com. On phones it collapses to a hamburger menu.
 // Links match the menu on profitsurgegroup.com.
-import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
-import logo from '../../assets/brand/psg-logo-white.png';
+import Logo from './Logo.astro';
 const LINKS = { home: 'https://profitsurgegroup.com/', cases: 'https://profitsurgegroup.com/casestudies', book: 'https://profitsurgegroup.com/ai' };
 ---
 <nav class="nav" aria-label="Main">
   <a href={LINKS.home} class="nav__logo">
-    <Image src={logo} alt="Profit Surge Group" height={34} style="height:34px;width:auto" loading="eager" />
+    <Logo size={34} eager />
   </a>
   <div class="nav__links">
     <a href={LINKS.home}>Home</a>

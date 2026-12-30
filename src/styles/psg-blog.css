@@ -51,6 +51,9 @@ img { max-width: 100%; display: block; }
 .site-header { background: radial-gradient(ellipse 90% 110% at 50% 0%, var(--psg-green-dark) 0%, var(--psg-bg) 78%); padding: 20px 24px 0; }
 .nav { max-width: var(--container); margin: 0 auto; border: 1px solid rgba(255,255,255,.4); border-radius: 18px; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
 .nav__logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 700; font-size: 24px; color: #fff; }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 700; font-size: calc(var(--logo-h) * .62); line-height: 1; color: #fff; white-space: nowrap; }
+.logo__surge { color: #0a9d74; }
+@media (max-width: 360px) { .nav .logo { font-size: 18px; } }
 .nav__links { display: flex; gap: 32px; font-family: var(--font-head); font-size: 15px; font-weight: 600; }
 .nav__links a { color: #fff; }
 .nav__links a.is-active { color: var(--psg-green-bright); }

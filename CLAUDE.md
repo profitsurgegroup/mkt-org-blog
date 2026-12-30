@@ -85,15 +85,15 @@ All templates are in `blog-kit/` (rules: `blog-kit/DESIGN-HANDOFF-v2.md`, sectio
 - The desktop sidebar (table of contents + "Ready to become a Fractional CFO?" card; "AI CFO" only on the AI CFO post) is sticky. On screens up to 900px tall it is tightened so both fit in full; if they still don't fit, a small script in `BlogPost.astro` makes it scroll with the page. Never give the TOC its own scrollbar: the team wants it complete.
 - Post pages use the same green background glow as the `/blog` newsletter hero (`.post-page` in the CSS).
 - Price ranges like "$3,000–$5,000" are kept on one line in titles (`noBreak` in `BlogPost.astro` and `PostCard.astro`).
+- There is no logo file with "Group" on it, so the header and footer use the PSG icon plus typed text (`Logo.astro`). `psg-logo-white.png` says "ProfitSurge": don't use it.
+- Approved by Alejandra on 2026-12-30: "Profit Surge Group" in Rick's quote, the testimonials subheadline with 955, Ashlee's "$30K month in less than 90 days" quote, and "seven-figure CFO firm" in Charles's bio. This covers those exact lines only; new income claims still need approval.
 - The author box follows the Neil Patel layout: photo top-left, then "About the author:", name, title, bio. It is compact (132px photo, 14px bio); on phones the bio runs full width under the photo.
 
 ## Still to fill in (from the team; don't guess)
 
 - Privacy Policy and Terms links (`SiteFooter.astro`).
-- A logo file that says "Profit Surge Group" (`src/assets/brand/psg-logo-white.png` says "ProfitSurge").
-- The exact testimonials subheadline (`Testimonials.astro` reuses the CTA banner sentence with 955).
 - GHL newsletter signup (signups go nowhere until this is done; the team still has to choose between Charles's webhook and a new one, and to confirm whether phone is required): first idea is a small Vercel function (`/api/subscribe`) that upserts the contact in GHL (`POST https://services.leadconnectorhq.com/contacts/upsert`) with a tag, and a GHL workflow triggered by that tag. Needs: a GHL Private Integration token stored in Vercel as `GHL_TOKEN` (never in the repo or in chat), the Location ID, and the tag name (suggested `blog-subscriber`).
-- Moving `blog.profitsurgegroup.com` to this Vercel project. `vercel.json` already redirects the old pricing post.
+- Moving `blog.profitsurgegroup.com` to this Vercel project (Alejandra thinks Charles set up the older blog there; ask him for access). `vercel.json` already redirects the old pricing post.
 - Category filters and search were removed from `/blog` until they work.
 
 ## Links to use
