@@ -92,7 +92,7 @@ All templates are in `blog-kit/` (rules: `blog-kit/DESIGN-HANDOFF-v2.md`, sectio
 
 ## Still to fill in (from the team; don't guess)
 
-- Privacy Policy and Terms links (`SiteFooter.astro`).
+- Privacy Policy link (`SiteFooter.astro`): no privacy page was found on profitsurgegroup.com on 2026-12-30 ("Privacy" in its footer isn't linked). Ask Charles.
 - Moving `blog.profitsurgegroup.com` to this Vercel project (Alejandra thinks Charles set up the older blog there; ask him for access). `vercel.json` already redirects the old pricing post.
 - Category filters and search were removed from `/blog` until they work.
 
@@ -103,6 +103,7 @@ All templates are in `blog-kit/` (rules: `blog-kit/DESIGN-HANDOFF-v2.md`, sectio
 | Book Now, SHOW ME HOW, Show Me How | https://profitsurgegroup.com/ai |
 | Save your seat (free training) | https://profitsurgegroup.com/ai_accounting |
 | Case Studies | https://profitsurgegroup.com/casestudies |
+| Terms (footer) | https://profitsurgegroup.com/terms_a |
 
 In a post, write a CTA as `<a href="https://profitsurgegroup.com/ai_accounting" class="btn">Save your seat →</a>`.
 
