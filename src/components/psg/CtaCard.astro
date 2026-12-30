@@ -1,0 +1,13 @@
+---
+// "Ready to become a Fractional CFO?" card: sidebar on desktop, after the FAQ on mobile.
+// The article that is specifically about the AI CFO keeps "AI CFO" (aiCfo prop, set in BlogPost.astro).
+import Arrow from './Arrow.astro';
+const { href = 'https://profitsurgegroup.com/ai', aiCfo = false } = Astro.props;
+const items = ['Turn your accounting skills into CFO services', 'Get live coaching from Charles and the team', 'Sell monthly advice, not hourly tasks', 'Join a program that’s helped 1,500+ financial professionals'];
+---
+<div class="cta-card">
+  <div class="cta-card__ribbon" aria-hidden="true">PROFIT SURGE GROUP</div>
+  <span class="cta-card__title">{aiCfo ? <>Ready to become an AI&nbsp;CFO?</> : <>Ready to become a Fractional&nbsp;CFO?</>}</span>
+  <ul>{items.map((t) => <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dff5e8"></circle><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#1a7342" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{t}</li>)}</ul>
+  <a href={href} class="btn cta-card__btn">SHOW ME HOW <Arrow /></a>
+</div>

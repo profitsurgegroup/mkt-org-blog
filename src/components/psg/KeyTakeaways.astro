@@ -1,0 +1,7 @@
+---
+const { items } = Astro.props;
+---
+<section class="takeaways" id="key-takeaways" aria-labelledby="kt-title">
+  <div class="takeaways__title" id="kt-title">Key Takeaways</div>
+  <ul>{items.map((t) => <li>{t}</li>)}</ul>
+</section>

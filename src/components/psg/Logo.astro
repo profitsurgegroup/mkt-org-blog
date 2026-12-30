@@ -1,0 +1,11 @@
+---
+// PSG icon + the full company name in text. There is no logo file that says "Profit Surge Group" yet;
+// when the team has one, swap it in here (header and footer both use this component).
+import { Image } from 'astro:assets';
+import icon from '../../assets/brand/psg-icon.png';
+const { size = 34, eager = false } = Astro.props;
+---
+<span class="logo" style={`--logo-h:${size}px`}>
+  <Image src={icon} alt="" height={size * 2} style={`height:${size}px;width:auto`} loading={eager ? 'eager' : 'lazy'} />
+  <span>Profit <span class="logo__surge">Surge</span> Group</span>
+</span>

@@ -1,0 +1,27 @@
+---
+// Site nav. Matches profitsurgegroup.com. On phones it collapses to a hamburger menu.
+// Links match the menu on profitsurgegroup.com.
+import Arrow from './Arrow.astro';
+import Logo from './Logo.astro';
+const LINKS = { home: 'https://profitsurgegroup.com/', cases: 'https://profitsurgegroup.com/casestudies', book: 'https://profitsurgegroup.com/ai' };
+---
+<nav class="nav" aria-label="Main">
+  <a href={LINKS.home} class="nav__logo">
+    <Logo size={34} eager />
+  </a>
+  <div class="nav__links">
+    <a href={LINKS.home}>Home</a>
+    <a href={LINKS.cases}>Case Studies</a>
+    <a href="/blog" class="is-active">Blog</a>
+  </div>
+  <a href={LINKS.book} class="nav__book">Book Now <Arrow size={16} /></a>
+  <details class="nav__menu">
+    <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+    <div class="nav__menu-panel">
+      <a href={LINKS.home}>Home</a>
+      <a href={LINKS.cases}>Case Studies</a>
+      <a href="/blog">Blog</a>
+      <a href={LINKS.book} class="green">Book Now</a>
+    </div>
+  </details>
+</nav>
