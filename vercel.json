@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/how-to-charge-3000-5000-a-month-as-a-fractional-cfo",
+      "destination": "/blog/fractional-cfo-pricing/",
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+// Client testimonials on /blog, below the newsletter form and the trusted strip (approved quotes: never edit the wording).
+import { Image } from 'astro:assets';
+import rick from '../../assets/testimonials/rick.png';
+import kristy from '../../assets/testimonials/kristy.png';
+import carine from '../../assets/testimonials/carine.png';
+import ashlee from '../../assets/testimonials/ashlee.png';
+const items = [
+  { img: rick, name: 'Rick Sanchez', role: 'Fractional CFO', q: 'Profit Surge did all I needed from building ads to getting more leads and sales calls, all on autopilot.' },
+  { img: kristy, name: 'Kristy', role: 'ERP & Advisory-Focused Fractional CFO', q: 'With hands-on support from Profit Surge Group & Charles Leikauf, I finally built an offer I believed in.' },
+  { img: carine, name: 'Carine', role: 'Fractional CFO · Financial Services', q: 'It wasn’t until they took a look into our system and really doctored it up, that we were able to go to the next level.' },
+  { img: ashlee, name: 'Ashlee', role: 'Bookkeeping & Fractional CFO · Construction', q: 'I went from under $10K/month to a $30K month in less than 90 days.' },
+];
+---
+<section class="testimonials" aria-labelledby="testimonials-h">
+  <h2 id="testimonials-h">See what our clients are saying about us</h2>
+  <p class="testimonials__sub">See the client acquisition system 955 financial professionals have used to grow their firm.</p>
+  <div class="testimonials__grid">
+    {items.map((t) => (
+      <figure class="tcard">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.7 4.6 1.6 13 0l1.6 3.6C9.9 5 7.6 8 7.4 12H14v14H0zm19 0V15c0-8.3 4.6-13.4 13-15l1.6 3.6C28.9 5 26.6 8 26.4 12H33v14H19z" fill="#0DB556"></path></svg>
+        <blockquote>{t.q}</blockquote>
+        <figcaption class="tcard__who"><Image src={t.img} alt={t.name} width={112} height={112} /><div><strong>{t.name}</strong><span>{t.role}</span></div></figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="disclaimer-sm">Testimonials are from real Profit Surge Group clients. Individual results vary and are not guaranteed.</p>
+</section>

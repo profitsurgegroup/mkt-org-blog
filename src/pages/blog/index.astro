@@ -1,22 +1,23 @@
 ---
-// Approved blog index (v3): newsletter hero + trusted section + posts + CTA banner.
+// Blog index: newsletter signup + trusted strip + testimonials + posts + CTA banner (one column).
+// Category filters and search are left out until they work.
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import SiteHeader from '../../components/psg/SiteHeader.astro';
 import SiteFooter from '../../components/psg/SiteFooter.astro';
 import NewsletterHero from '../../components/psg/NewsletterHero.astro';
 import TrustedSection from '../../components/psg/TrustedSection.astro';
+import Testimonials from '../../components/psg/Testimonials.astro';
 import PostCard from '../../components/psg/PostCard.astro';
 import CtaBanner from '../../components/psg/CtaBanner.astro';
 import '../../styles/psg-blog.css';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const [featured, ...rest] = posts;
-const categories = ['All posts', 'AI & Automation', 'Client Acquisition', 'Pricing & Retainers', 'Niches', 'Fractional CFO Basics'];
 ---
 <html lang="en">
   <head>
-    <BaseHead title="The Profit Surge Blog" description="Practical playbooks for accountants and bookkeepers growing a fractional CFO firm: pricing, client acquisition and AI." />
+    <BaseHead title="The Profit Surge Group Blog" description="Practical playbooks for accountants and bookkeepers growing a fractional CFO firm: pricing, client acquisition and AI." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   </head>
@@ -26,17 +27,14 @@ const categories = ['All posts', 'AI & Automation', 'Client Acquisition', 'Prici
       <NewsletterHero formAction="#" /> <!-- TODO: GHL form action -->
     </header>
     <TrustedSection />
+    <Testimonials />
 
     <main class="index-main">
-      <div class="cats">
-        {categories.map((c, i) => <a href="#" class={`cat ${i === 0 ? 'is-active' : ''}`}>{c}</a>)}
-      </div>
       {featured && <PostCard post={featured} featured />}
       {rest.length > 0 && (
         <>
           <div class="section-head">
             <h2>Latest <span class="green">Posts</span></h2>
-            <label class="search"><span class="sr-only">Search posts</span><input type="search" placeholder="Search a question…" /></label>
           </div>
           <div class="grid">{rest.map((p) => <PostCard post={p} />)}</div>
         </>

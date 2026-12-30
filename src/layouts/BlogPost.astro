@@ -16,9 +16,10 @@ import '../styles/psg-blog.css';
 
 const { data, headings } = Astro.props;
 const url = Astro.url.href;
+const aiCfo = /\bAI CFO\b/i.test(data.keyword); // only the article about the AI CFO keeps "AI CFO" in its CTA card
 // keep "4-Step" etc. together when the title wraps
 const noBreak = (t) => t.replace(/(\d)-(\w)/g, '$1\u2011$2').replace(/(\d)–(\$?\d)/g, '$1\u2060–\u2060$2'); // and "$3,000–$5,000"
-const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <html lang="en">
   <head>
@@ -54,13 +55,13 @@ const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric
           <slot />
           <Faq items={data.faq} />
         </div>
-        <div class="mobile-only"><CtaCard href={data.ctaHref} /></div>
+        <div class="mobile-only"><CtaCard href={data.ctaHref} aiCfo={aiCfo} /></div>
         <AuthorBox />
       </article>
 
       <aside class="post-aside">
         <Toc headings={headings} url={url} />
-        <CtaCard href={data.ctaHref} />
+        <CtaCard href={data.ctaHref} aiCfo={aiCfo} />
       </aside>
     </div>
 

@@ -1,10 +1,18 @@
 ---
-description: Turn an approved PSG blog post (text the team sends) into a ready-to-review post on the blog — Markdown with full frontmatter, robot cover, flat infographics, build, pull request and Slack preview. Use when the team sends a new approved post or says "publish this post".
+description: Write a PSG blog post from a topic, or take an approved text the team sends, and turn it into a ready-to-review post on the blog — Markdown with full frontmatter, robot cover, flat infographics, build, pull request and Slack preview. Use when the team sends a topic ("New topic: ...") or an approved post.
 ---
 
 # New blog post (MKT-ORG-01)
 
-Follow CLAUDE.md's hard rules throughout. The approved wording never changes.
+Follow CLAUDE.md's hard rules throughout. Text the team already approved never changes.
+
+## 0. If the team sent a topic, write the post first
+Skip this when they sent finished, approved text.
+- Read the writing rules in the Claude Doc "Blog agent prompt (MKT-ORG-01)": https://claude.ai/artifact/NkdvfgDVdKdNFB9yqNxVt7 (voice, structure, reading level, compliance), and the claims list it points to in the PSG Company Brain. If you can't open them, stop and say so in the thread.
+- Those rules decide the words. CLAUDE.md decides the file: where they differ on frontmatter, headings, byline, FAQ, author bio or disclaimer, follow CLAUDE.md, because the layout prints those parts.
+- Read all reference material the team sent.
+- Never invent a fact, number, price, quote, story or client. Open every outside source yourself and link it. If something is missing, ask one specific question in the Slack thread.
+- In the PR, add "Facts to approve": every number, story, quote and example with its source. Mark made-up examples as made up.
 
 ## 1. Collect what you need
 From the team's message:
@@ -21,7 +29,7 @@ If an earlier post's PR is still open and the team wants them together, branch f
 ## 3. Markdown file
 - Slug = the main keyword, lowercase with hyphens. File: `src/content/blog/<slug>.md`.
 - Body: start with `## Introduction`. Section headings become `##`; numbered steps inside a section become `###`. Bullet lists become `-` lists. Keep every sentence as written.
-- Links the text mentions without a URL (e.g. "Save your seat →"): `[text](#)`, and add them to "Still to fill in".
+- Links the text mentions without a URL (e.g. "Save your seat →"): use the "Links to use" table in CLAUDE.md. If it isn't there, `[text](#)`, and add it to "Still to fill in".
 - End with the sign-off from CLAUDE.md.
 - Frontmatter: every field in CLAUDE.md. `description` built only from sentences in the post (≤160 characters). `keyTakeaways` and `faq` copied word for word when the team gives them; otherwise taken from the post's own sentences. `readingTime` = words ÷ 230. `pubDate` and `updatedDate` = today.
 
@@ -44,5 +52,5 @@ Render at 1200×630 to `src/assets/blog/<slug>/cover.png`. Open it: no title lin
 - Commit (message: `Add post: <title>`), push the branch, open a PR to `main` titled `Add post: <title>`, labels `agent:mkt-org-blog` and `needs-review`.
 - PR description: what's in it, the checks you did, and "Still to fill in" (anything not given by the team).
 - Wait for the Vercel preview ("Deployment has completed"), then post in `#mkt-organic-blogposts` (`C0CLFUY8XJ9`):
-  `[MKT-ORG-01] New post ready for review`, followed by the title, the target keyword, the preview link for `/blog/<slug>/`, the PR link, and the placeholders that block merging.
+  `[MKT-ORG-01] New post ready for review`, tagging the channel members, followed by the title, the target keyword, the preview link for `/blog/<slug>/`, the PR link, and the placeholders that block merging. If the topic came from a Slack message, post it as a reply in that thread. End with: `To publish, Bryana or Grace replies "Approved to publish".`
 - Update "Current status" in CLAUDE.md in the same branch.

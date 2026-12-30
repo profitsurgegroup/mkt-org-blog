@@ -163,7 +163,7 @@ In 2026, most fractional CFOs should charge $3,000 to $5,000 a month. Start with
 
 Want to see how I package and price CFO services, step by step? Join my free training.
 
-[Save your seat →](#)
+<a href="https://profitsurgegroup.com/ai_accounting" class="btn">Save your seat →</a>
 
 Now I want to hear from you. What do you charge your clients today? Which client would you raise first?
 
