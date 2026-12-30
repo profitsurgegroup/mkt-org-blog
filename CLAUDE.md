@@ -92,7 +92,7 @@ All templates are in `blog-kit/` (rules: `blog-kit/DESIGN-HANDOFF-v2.md`, sectio
 ## Still to fill in (from the team; don't guess)
 
 - Privacy Policy and Terms links (`SiteFooter.astro`).
-- GHL newsletter signup (signups go nowhere until this is done; the team still has to choose between Charles's webhook and a new one, and to confirm whether phone is required): first idea is a small Vercel function (`/api/subscribe`) that upserts the contact in GHL (`POST https://services.leadconnectorhq.com/contacts/upsert`) with a tag, and a GHL workflow triggered by that tag. Needs: a GHL Private Integration token stored in Vercel as `GHL_TOKEN` (never in the repo or in chat), the Location ID, and the tag name (suggested `blog-subscriber`).
+- GHL newsletter workflow: the form posts to `api/subscribe.js`, which sends `full_name`, `first_name`, `last_name`, `email`, `source` (`blog`) and `tag` (`blog-subscriber`) to a new GHL Inbound Webhook. Its URL is only in Vercel as `GHL_WEBHOOK_URL` (never in the repo or in chat). No phone field. Still needed: map the fields, add the tag and publish the workflow in GHL, then confirm a real test contact arrives.
 - Moving `blog.profitsurgegroup.com` to this Vercel project (Alejandra thinks Charles set up the older blog there; ask him for access). `vercel.json` already redirects the old pricing post.
 - Category filters and search were removed from `/blog` until they work.
 

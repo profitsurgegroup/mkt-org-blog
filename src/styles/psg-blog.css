@@ -81,6 +81,11 @@ img { max-width: 100%; display: block; }
 .nl-hero p { margin: 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: var(--psg-text-body); }
 .nl-form { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
 .nl-form .btn { width: 100%; letter-spacing: .08em; }
+.nl-form .btn:disabled { opacity: .6; cursor: default; }
+.nl-form__trap { position: absolute; left: -9999px; }
+.nl-hero .nl-form__status { font-size: 16px; font-weight: 600; color: var(--psg-green-bright); }
+.nl-hero .nl-form__status.is-error { color: #ff9b9b; }
+.nl-form__status:empty { display: none; }
 
 /* Testimonials: below the form. The title is never bigger than the main headline. */
 .testimonials { max-width: var(--container); margin: 0 auto; padding: 48px 24px 8px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
