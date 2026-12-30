@@ -109,4 +109,4 @@ In a post, write a CTA as `<a href="https://profitsurgegroup.com/ai_accounting" 
 ## Current status (update this section when it changes)
 
 - Launch PR (`agent/mkt-org-blog/2026-12-30-launch-changes`): the v2 design, 2 posts, and the launch feedback from Bryana and Charles. It replaces PR #2. **It changes the design, so the agent never merges it; Alejandra decides when it goes live.**
-- Review thread in Slack: parent message ts `1797546230.954899` in `C0CLFUY8XJ9`.
+- Review threads in Slack (`C0CLFUY8XJ9`), check both for replies: newest parent message ts `1798671718.641239` (2026-12-30 update), earlier parent ts `1797546230.954899`.
