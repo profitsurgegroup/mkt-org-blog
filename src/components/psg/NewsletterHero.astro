@@ -10,8 +10,8 @@ const { formAction = '#' } = Astro.props;
   <h1><span class="green">Unlock </span>new growth opportunities with the <span class="green nowrap">5-Minute</span> Fractional CFO Newsletter.</h1>
   <p>I share one powerful insight you can immediately implement to grow your Fractional CFO firm (and it takes less than 5 minutes to read!)</p>
   <form class="nl-form" action={formAction} method="post">
-    <label for="nl-name" class="sr-only">First name</label>
-    <input id="nl-name" name="first_name" type="text" placeholder="First name" class="input-pill" autocomplete="given-name" required />
+    <label for="nl-name" class="sr-only">Full name</label>
+    <input id="nl-name" name="full_name" type="text" placeholder="Full name" class="input-pill" autocomplete="name" required />
     <label for="nl-email" class="sr-only">Email</label>
     <input id="nl-email" name="email" type="email" placeholder="Your best email" class="input-pill" autocomplete="email" required />
     <button type="submit" class="btn">SUBSCRIBE <Arrow /></button>
